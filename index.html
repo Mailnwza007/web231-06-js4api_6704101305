@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>รูปแมวแบบสุ่ม</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      padding: 30px;
+      background-color: #f0f0f0;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    img {
+      margin-top: 20px;
+      max-width: 90%;
+      height: auto;
+      border-radius: 10px;
+    }
+     #cat-container {
+      margin-top: 30px;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    #cat-container img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      transition: transform 0.3s ease;
+    }
+
+    #cat-container img:hover {
+      transform: scale(1.03);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🐱รูปแมวแบบสุ่ม🐱</h1>
+
+  <!-- ปุ่มสำหรับดึงรูปแมว -->
+  <button onclick="getCat()">🐱ดูรูปแมวใหม่🐱</button>
+
+  <!-- ที่แสดงรูปแมว -->
+  <div id="cat-container"></div>
+
+  <script>
+    // ใส่ API Key ที่ได้จากเว็บไซต์ https://thecatapi.com
+    const API_KEY = "YOUR_API_KEY"; 
+
+    // ฟังก์ชันสำหรับดึงรูปแมวจาก API
+    function getCat() {
+      fetch("https://api.thecatapi.com/v1/images/search", {
+        headers: {
+          "x-api-key": API_KEY
+        }
+      })
+      .then(response => response.json()) // แปลงข้อมูลเป็น JSON
+      .then(data => {
+        const imgUrl = data[0].url; // เอารูปภาพจากข้อมูล
+        const imgTag = `<img src="${imgUrl}" alt="Cat">`; // สร้างแท็กรูปภาพ
+        document.getElementById("cat-container").innerHTML = imgTag; // แสดงรูปในหน้าเว็บ
+      })
+      .catch(error => {
+        console.log("เกิดข้อผิดพลาด:", error);
+        document.getElementById("cat-container").innerText = "โหลดรูปไม่สำเร็จ 😿";
+      });
+    }
+
+    // เรียกฟังก์ชันตอนหน้าเว็บโหลด
+    window.onload = getCat;
+  </script>
+
+</body>
+</html>
